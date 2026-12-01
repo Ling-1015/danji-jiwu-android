@@ -36,8 +36,16 @@
      WebView 的 env(safe-area-inset-*) 在部分安卓机型恒为 0，所以两条都用。 */
   App.applyInsets = function (top, bottom) {
     const r = document.documentElement;
-    const t = Math.max(0, Number(top) || 0);
-    const b = Math.max(0, Number(bottom) || 0);
+    // 原生有些壳会把「物理像素」直接塞进来（安卓早期版本就踩过：3x 屏 24dp 传成 72），
+    // 而 CSS 的 --sat 是 dp。状态栏再高也不会超过 80dp，超过就按屏幕倍率折回来。
+    const dpr = g.devicePixelRatio || 1;
+    function norm(v) {
+      let n = Math.max(0, Number(v) || 0);
+      if (n > 80 && dpr > 1) n = n / dpr;
+      return Math.round(n);
+    }
+    const t = norm(top);
+    const b = norm(bottom);
     r.style.setProperty('--sat', t + 'px');
     r.style.setProperty('--sab', b + 'px');
     // 有真实高度才覆盖 env()，避免把浏览器自带的 safe-area 抹成 0

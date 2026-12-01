@@ -149,8 +149,12 @@ public class MainActivity extends Activity {
         }
         if (top <= 0) top = dimenPx("status_bar_height");
         if (bottom <= 0) bottom = dimenPx("navigation_bar_height");
-        final int t = top;
-        final int b = bottom;
+        // getInsets / getDimensionPixelSize 拿到的是**物理像素**，而网页的 --sat/--sab 是 CSS px(=dp)。
+        // 不换算的话，3x 屏上 24dp 的状态栏会被当成 72px，顶栏凭空多出一大块空白。
+        float density = getResources().getDisplayMetrics().density;
+        if (density <= 0f) density = 1f;
+        final int t = Math.max(0, Math.round(top / density));
+        final int b = Math.max(0, Math.round(bottom / density));
         try {
             web.evaluateJavascript("window.djApplyInsets&&window.djApplyInsets(" + t + "," + b + ")", null);
         } catch (Exception ignore) {
