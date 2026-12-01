@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="单机记物">
+<meta name="theme-color" content="#4c6fe0">
+<meta name="format-detection" content="telephone=no">
+<title>单机记物 · 个人固定资产管理</title>
+<link rel="manifest" href="manifest.webmanifest?v=1022">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css?v=1022">
+</head>
+<body>
+
+<!-- 启动 / 锁屏 -->
+<div id="lockScreen" class="lock-screen hidden">
+  <div class="lock-card">
+    <div class="lock-logo">🔒</div>
+    <h1 class="lock-title">单机记物</h1>
+    <p class="lock-sub" id="lockSub">请输入访问密码</p>
+    <input id="lockPin" class="lock-input" type="password" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="current-password">
+    <button id="lockBtn" class="btn btn-primary btn-block">解锁</button>
+    <p class="lock-err" id="lockErr"></p>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-logo">📦</span>
+      <span class="brand-text">
+        <strong>单机记物</strong>
+        <small>个人固定资产管理</small>
+      </span>
+    </div>
+    <nav class="nav" id="navDesktop"></nav>
+    <div class="sidebar-foot">
+      <div class="mini-stat" id="sidebarStat"></div>
+      <button class="btn btn-ghost btn-block" id="lockNowBtn" hidden>锁定</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="backBtn" hidden aria-label="返回">‹</button>
+      <h1 class="page-title" id="pageTitle">概览</h1>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeBtn" aria-label="切换主题" title="切换主题">◐</button>
+        <button class="btn btn-primary btn-sm only-desktop" id="quickAddBtn">+ 记一件</button>
+      </div>
+    </header>
+    <div class="content" id="view"></div>
+  </main>
+
+  <nav class="tabbar" id="navMobile"></nav>
+
+  <button class="fab" id="fab" aria-label="新增物品">+</button>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" class="toast-root"></div>
+
+<script src="js/util.js?v=1022"></script>
+<script src="js/db.js?v=1022"></script>
+<script src="js/ui.js?v=1022"></script>
+<script src="js/views.items.js?v=1022"></script>
+<script src="js/views.wish.js?v=1022"></script>
+<script src="js/views.theme.js?v=1022"></script>
+<script src="js/views.manage.js?v=1022"></script>
+<script src="js/views.stats.js?v=1022"></script>
+<script src="js/webdav.js?v=1022"></script>
+<script src="js/app.js?v=1022"></script>
+<script src="js/native.js?v=1022"></script>
+</body>
+</html>
