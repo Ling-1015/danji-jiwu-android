@@ -6,7 +6,7 @@
    - 带 ?v= 版本的静态资源：缓存优先（URL 随版本变化，天然不会串版本）
    - 无版本串的资源：网络优先，断网回退缓存
    改了网页代码后把 VERSION 加一，旧缓存自动清理。 */
-const VERSION = 'danji-v23';
+const VERSION = 'danji-v24';
 const CACHE = 'danji-' + VERSION;
 
 const ASSETS = [

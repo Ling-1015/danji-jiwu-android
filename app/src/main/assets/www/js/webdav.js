@@ -10,7 +10,7 @@
   const TIMEOUT = 95000; // 原生侧会依次尝试「系统 HTTP 栈 → 原始 Socket」两条通道
   const INDEX_FILE = 'index.json';
   const MAX_KEEP = 30;
-  const VER = 'v1.0.23'; // 出现在报错里，用户截图即可确认装的是不是新包
+  const VER = 'v1.0.24'; // 出现在报错里，用户截图即可确认装的是不是新包
 
   /* ---------- 原生 HTTP 桥（壳内注入 window.NativeHTTP） ---------- */
   let reqSeq = 0;

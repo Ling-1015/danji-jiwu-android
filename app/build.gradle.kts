@@ -10,8 +10,8 @@ android {
         applicationId = "com.danji.jiwu"
         minSdk = 24
         targetSdk = 34
-        versionCode = 22
-        versionName = "1.0.23"
+        versionCode = 23
+        versionName = "1.0.24"
     }
 
     buildTypes {

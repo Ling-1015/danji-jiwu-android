@@ -471,24 +471,29 @@
 
   /* 离线状态提示：数据本来就在本机（IndexedDB），断网不影响读写；
      只是第三方「网址打包」的壳在断网时连页面都拉不到，这里给出明确提示而不是白屏。 */
+  /* 离线提示
+     - 原生壳（鸿蒙 ArkWeb / 安卓内置包）网页资源就在安装包里，断网照常打开，
+       而且它们的 navigator.onLine 常年是 false（未注册网络回调），会把提示一直挂出来 → 直接跳过。
+     - 网页版只在真断网时显示，放底部 tabbar 上方，避免遮挡顶栏标题。 */
   App.watchOffline = function () {
-    function paint() {
-      const off = g.navigator.onLine === false;
+    if (g.__ASSETBOX_NATIVE__) return;
+    function paint(off) {
       let el = document.getElementById('offBadge');
       if (!off) { if (el) el.remove(); return; }
       if (!el) {
         el = document.createElement('div');
         el.id = 'offBadge';
-        el.style.cssText = 'position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);' +
-          'z-index:400;padding:5px 12px;border-radius:999px;background:rgba(120,86,20,.92);color:#fff;' +
-          'font-size:11.5px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.2);white-space:nowrap';
+        el.style.cssText = 'position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));' +
+          'transform:translateX(-50%);z-index:60;padding:4px 11px;border-radius:999px;' +
+          'background:rgba(17,20,28,.72);color:#fff;font-size:11px;font-weight:500;' +
+          'letter-spacing:.2px;pointer-events:none;white-space:nowrap';
         document.body.appendChild(el);
       }
-      el.textContent = '离线模式 · 数据仍在本机读写';
+      el.textContent = '离线 · 数据仍在本机';
     }
-    g.addEventListener('online', function () { paint(); UI.toast('已恢复联网'); });
-    g.addEventListener('offline', paint);
-    paint();
+    g.addEventListener('online', function () { paint(false); UI.toast('已恢复联网'); });
+    g.addEventListener('offline', function () { paint(true); });
+    paint(g.navigator.onLine === false);
   };
 
   async function main() {

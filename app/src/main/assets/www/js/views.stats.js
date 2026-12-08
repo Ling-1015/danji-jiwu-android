@@ -660,7 +660,7 @@
           '<p class="small muted" style="margin:10px 0 0">清空后所有物品、分类、照片、盘点记录将被删除且不可恢复，请先导出备份。</p>' +
         '</div></div>' +
 
-        '<p class="small muted" style="text-align:center;margin:20px 0">单机记物 v1.0.23 · 本地优先 · 数据只属于你</p>';
+        '<p class="small muted" style="text-align:center;margin:20px 0">单机记物 v1.0.24 · 本地优先 · 数据只属于你</p>';
 
       if (self.refreshDavEnv) self.refreshDavEnv();
 
